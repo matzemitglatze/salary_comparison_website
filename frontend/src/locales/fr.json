@@ -1,0 +1,152 @@
+{
+  "app": {
+    "title": "Comparer les salaires dans le monde",
+    "subtitle": "Comparer le coût de la vie et le pouvoir d'achat entre différentes villes",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "note": "Note"
+  },
+  "custom_city": {
+    "title": "Ville non trouvée ? Entrez vos propres données",
+    "description": "Entrez les données d'une ville qui n'est pas dans la liste. Vous pouvez rechercher les indices sur numbeo.com.",
+    "name": "Nom de la ville",
+    "name_placeholder": "ex. Bruxelles",
+    "country": "Pays",
+    "country_placeholder": "ex. Belgique",
+    "cost_of_living_index": "Indice du coût de la vie",
+    "rent_index": "Indice des loyers",
+    "tax_rate": "Taux d'imposition moyen",
+    "index_hint": "NYC = 100",
+    "tax_hint": "en %",
+    "numbeo_hint": "Astuce : Vous pouvez trouver les valeurs d'indice sur",
+    "reset": "Réinitialiser",
+    "add_as_base": "Ajouter comme ville de référence",
+    "add_as_target": "Ajouter comme ville cible"
+  },
+  "navigation": {
+    "language": "Langue",
+    "theme": "Thème",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "cities": {
+    "selector": {
+      "label": "Sélectionner les villes (2-4 villes)",
+      "placeholder": "Rechercher une ville...",
+      "noResults": "Aucune ville trouvée",
+      "maxSelections": "Maximum {max} villes autorisées",
+      "maxSelectionsReverse": "Maximum 3 villes cibles autorisées",
+      "minSelections": "Veuillez sélectionner au moins 2 villes",
+      "loadError": "Erreur lors du chargement des villes"
+    },
+    "selected": {
+      "title": "Villes sélectionnées",
+      "remove": "Supprimer la ville"
+    }
+  },
+  "salary": {
+    "annual": "Salaire annuel (€, optionnel)",
+    "placeholder": "50000",
+    "gross": "Salaire brut",
+    "net": "Salaire net",
+    "adjusted": "Salaire ajusté",
+    "purchasing_power": "Pouvoir d'achat"
+  },
+  "compare": {
+    "title": "Comparer les villes et les salaires du monde entier",
+    "howItWorks": "Comment ça marche",
+    "referenceCity": "Ville de référence",
+    "referenceCitySelect": "Sélectionner une ville de référence...",
+    "additionalCities": "Villes supplémentaires à comparer",
+    "additionalCitiesSelect": "Sélectionner des villes à comparer...",
+    "selectedTargetCities": "🎯 Villes cibles sélectionnées:",
+    "selectedCities": "📍 Villes sélectionnées:",
+    "salaryHelpText": "Salaire brut par an (avant impôts)"
+  },
+  "comparison": {
+    "title": "Comparaison de villes",
+    "calculate": "Comparer les villes",
+    "calculating": "Calcul en cours...",
+    "newSearch": "Nouvelle recherche",
+    "summary": "Résumé",
+    "noResults": "Aucun résultat trouvé",
+    "error": "Erreur lors de la comparaison des villes"
+  },
+  "calculation_mode": {
+    "title": "Que souhaitez-vous calculer ?",
+    "compare": "Comparer le pouvoir d'achat",
+    "reverse": "Déterminer le salaire nécessaire",
+    "compare_description": " Montre à quel point votre salaire s'étend dans différentes villes. Exemple : Avec 60 000€ à Munich, vous pouvez vous permettre beaucoup plus à Berlin grâce au coût de la vie plus bas.",
+    "reverse_description": " Calcule le salaire dont vous auriez besoin dans d'autres villes pour maintenir le même pouvoir d'achat. Exemple : En gagnant 50 000€ à Dresde, vous auriez besoin d'environ 65 000€ à Munich pour le même niveau de vie.",    "compare_short": "Comparez votre pouvoir d'achat entre différentes villes",
+    "reverse_short": "Trouvez le salaire nécessaire pour maintenir votre niveau de vie actuel",    "base_city_label": "Votre ville actuelle (référence)",
+    "base_city_placeholder": "Sélectionnez votre ville actuelle...",
+    "target_cities_label": "Villes où vous aimeriez déménager",
+    "target_cities_placeholder": "Sélectionnez les villes cibles à comparer...",
+    "current_salary_label": "Votre salaire brut annuel actuel (€)",
+    "required_salary": "Salaire brut nécessaire",
+    "salary_explanation": "Basé sur votre pouvoir d'achat actuel"
+  },
+  "chart": {
+    "comparison_title": "Comparaison de villes - Visualisation",
+    "comparison_title_reverse": "Salaire requis par ville",
+    "types": {
+      "bar": "Graphique à barres",
+      "radar": "Graphique radar"
+    },
+    "categories": {
+      "cost_of_living": "Coût de la Vie",
+      "rent": "Loyer",
+      "combined": "Indice Combiné",
+      "purchasing_power": "Pouvoir d'Achat (en Millier €)",
+      "required_salary": "Salaire Requis (en Millier €)"
+    },
+    "labels": {
+      "cost_of_living": "Coût de la Vie",
+      "rent": "Loyer",
+      "combined": "Combiné",
+      "purchasing_power": "Pouvoir d'Achat (%)",
+      "required_salary": "Salaire Requis"
+    },
+    "axis": {
+      "index_values": "Valeurs d'Indice",
+      "purchasing_power": "Pouvoir d'Achat (en Millier €)",
+      "required_salary": "Salaire Requis (en Millier €)"
+    }
+  },
+  "results": {
+    "city": "Ville",
+    "country": "Pays",
+    "cost_index": "Coût de la vie",
+    "rent_index": "Loyers",
+    "combined_index": "Indice combiné",
+    "difference": "vs Référence",
+    "reference": "Référence",
+    "disclaimer": "Le calcul est basé sur de vrais indices de coût de la vie. Les calculs d'impôts sont des estimations et peuvent varier selon la situation individuelle.",
+    "summary": {
+      "title": "Résultat",
+      "compare_explanation_title": "Que montre la comparaison ?",
+      "compare_explanation_intro": "Si vous travaillez avec le salaire sélectionné de {salary} à {city}, vous pouvez voir ici jusqu'où ce salaire vous mène dans les autres villes.",
+      "compare_explanation_detail": "Un pouvoir d'achat plus élevé signifie : Après déduction des impôts et du coût de la vie, il vous reste plus d'argent pour vivre. Ainsi, vous pouvez vous permettre plus.",
+      "reverse_explanation_title": "Que montrent les salaires requis ?",
+      "reverse_explanation_intro": "Vous gagnez actuellement {salary} à {city}. Le calcul montre quel salaire brut vous auriez besoin dans les autres villes pour maintenir le même niveau de vie.",
+      "reverse_explanation_detail": "Avec le salaire affiché, vous pourriez vivre aussi bien dans cette ville qu'actuellement dans votre ville de référence. Cela vous aide à évaluer les offres salariales de manière réaliste.",
+      "lowest_cost_detail": "🏆 {city} est la moins chère (Indice : {index}). Ici, vous n'avez besoin que de {salary} ({percent}).",
+      "highest_cost_detail": "💰 {city} est la plus chère (Indice : {index}). Ici, vous avez besoin de {salary} ({percent}).",
+      "best_power_detail": "⭐ À {city}, vous avez le meilleur pouvoir d'achat ({percent} de plus que la moyenne).",
+      "lowest_salary_detail": "💰 {city} : Salaire requis le plus bas de {salary}",
+      "highest_salary_detail": "📈 {city} : Salaire requis le plus élevé de {salary}",
+      "cities_compared": "Villes comparées",
+      "reference_city": "Votre ville de référence",
+      "total_cities": "villes comparées",
+      "base_city": "Référence",
+      "cheapest": "Ville la moins chère",
+      "most_expensive": "Ville la plus chère",
+      "best_purchasing_power": "Meilleur pouvoir d'achat",
+      "lowest_salary_required": "Salaire requis le plus bas",
+      "highest_salary_required": "Salaire requis le plus élevé",
+      "best_value_city": "Votre argent va plus loin ici"
+    }
+  }
+}

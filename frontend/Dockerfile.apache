@@ -1,0 +1,52 @@
+# Multi-stage build for production
+# ============================================
+# Stage 1: Build Vue.js Frontend
+# ============================================
+FROM node:20-alpine AS frontend_builder
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --silent
+
+# Copy source code
+COPY . .
+
+# Build for production mit Base URL für iframe-Einbettung
+ENV VITE_BASE_URL=/salary
+ARG VITE_API_URL=https://www.lippspace.de/salary/api
+ENV VITE_API_URL=${VITE_API_URL}
+RUN npm run build
+
+# ============================================
+# Stage 2: Apache Server für Frontend
+# ============================================
+FROM httpd:2.4-alpine
+
+# Apache Module aktivieren (nur Rewrite, Headers - keine Proxy-Module)
+RUN sed -i \
+    -e 's/^#LoadModule rewrite_module/LoadModule rewrite_module/' \
+    -e 's/^#LoadModule headers_module/LoadModule headers_module/' \
+    /usr/local/apache2/conf/httpd.conf
+
+# Port auf 8012 ändern für Host-Netzwerk-Modus
+RUN sed -i 's/^Listen 80$/Listen 8012/' /usr/local/apache2/conf/httpd.conf
+
+# Include für vhosts aktivieren
+RUN echo "Include conf/extra/httpd-vhosts.conf" >> /usr/local/apache2/conf/httpd.conf
+
+# Frontend-Verzeichnis erstellen
+RUN mkdir -p /var/www/html/salary
+
+# Gebautes Frontend aus dem Builder-Stage kopieren
+COPY --from=frontend_builder /app/dist/ /var/www/html/salary/
+
+# Apache VirtualHost Konfiguration
+COPY apache/httpd-vhosts-prod.conf /usr/local/apache2/conf/extra/httpd-vhosts.conf
+
+EXPOSE 8012
+
+CMD ["httpd-foreground"]

@@ -1,0 +1,150 @@
+{
+  "app": {
+    "title": "Compare Salaries Worldwide",
+    "subtitle": "Compare cost of living and purchasing power between different cities",
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Try again",
+    "close": "Close",
+    "note": "Note"
+  },  "custom_city": {
+    "title": "City not found? Enter your own data",
+    "description": "Enter the data for a city that is not in the list. You can look up the indices on numbeo.com.",
+    "name": "City name",
+    "name_placeholder": "e.g. Brussels",
+    "country": "Country",
+    "country_placeholder": "e.g. Belgium",
+    "cost_of_living_index": "Cost of Living Index",
+    "rent_index": "Rent Index",
+    "tax_rate": "Average Tax Rate",
+    "index_hint": "NYC = 100",
+    "tax_hint": "in %",
+    "numbeo_hint": "Tip: You can find the index values on",
+    "reset": "Reset",
+    "add_as_base": "Add as reference city",
+    "add_as_target": "Add as target city"
+  },  "navigation": {
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "cities": {
+    "selector": {
+      "label": "Select Cities (2-4 cities)",
+      "placeholder": "Search for a city...",
+      "noResults": "No cities found",
+      "maxSelections": "Maximum {max} cities allowed",
+      "maxSelectionsReverse": "Maximum 3 target cities allowed",
+      "minSelections": "Please select at least 2 cities",
+      "loadError": "Error loading cities"
+    },
+    "selected": {
+      "title": "Selected Cities",
+      "remove": "Remove city"
+    }
+  },
+  "salary": {
+    "annual": "Annual Salary (€, optional)",
+    "placeholder": "50000",
+    "gross": "Gross Salary",
+    "net": "Net Salary",
+    "adjusted": "Adjusted Salary",
+    "purchasing_power": "Purchasing Power"
+  },
+  "compare": {
+    "title": "Compare salaries and cities worldwide",
+    "howItWorks": "How it works",
+    "referenceCity": "Reference City",
+    "referenceCitySelect": "Select reference city...",
+    "additionalCities": "Additional Cities to Compare",
+    "additionalCitiesSelect": "Select cities to compare...",
+    "selectedTargetCities": "🎯 Selected Target Cities:",
+    "selectedCities": "📍 Selected Cities:",
+    "salaryHelpText": "Gross salary per year (before taxes)"
+  },
+  "comparison": {
+    "title": "City Comparison",
+    "calculate": "Compare Cities",
+    "calculating": "Calculating...",
+    "newSearch": "New Search",
+    "summary": "Summary",
+    "noResults": "No results found",
+    "error": "Error comparing cities"
+  },
+  "calculation_mode": {
+    "title": "What would you like to calculate?",
+    "compare": "Compare Purchasing Power",
+    "reverse": "Find Required Salary",
+    "compare_description": " Shows how far your salary stretches in different cities. Example: With €60,000 in Munich, you can afford much more in Berlin due to lower living costs.",
+    "reverse_description": " Calculates what salary you'd need in other cities to maintain the same purchasing power. Example: Earning €50,000 in Dresden, you'd need about €65,000 in Munich for the same standard of living.",    "compare_short": "Compare your purchasing power across different cities",
+    "reverse_short": "Find the salary needed to maintain your current standard of living",    "base_city_label": "Your Current City (Reference)",
+    "base_city_placeholder": "Select your current city...",
+    "target_cities_label": "Cities You're Considering Moving To",
+    "target_cities_placeholder": "Select target cities to compare...",
+    "current_salary_label": "Your Current Annual Gross Salary (€)",
+    "required_salary": "Required Gross Salary",
+    "salary_explanation": "Based on your current purchasing power"
+  },
+  "chart": {
+    "comparison_title": "City Comparison - Visualization",
+    "comparison_title_reverse": "Required Salary per City",
+    "types": {
+      "bar": "Bar Chart",
+      "radar": "Radar Chart"
+    },
+    "categories": {
+      "cost_of_living": "Cost of Living",
+      "rent": "Rent",
+      "combined": "Combined Index",
+      "purchasing_power": "Purchasing Power (in thousand €)",
+      "required_salary": "Required Salary (in thousand €)"
+    },
+    "labels": {
+      "cost_of_living": "Cost of Living",
+      "rent": "Rent",
+      "combined": "Combined",
+      "purchasing_power": "Purchasing Power (%)",
+      "required_salary": "Required Salary"
+    },
+    "axis": {
+      "index_values": "Index Values",
+      "purchasing_power": "Purchasing Power (in Thousand €)",
+      "required_salary": "Required Salary (in Thousand €)"
+    }
+  },
+  "results": {
+    "city": "City",
+    "country": "Country",
+    "cost_index": "Cost of Living",
+    "rent_index": "Rent",
+    "combined_index": "Combined Index",
+    "difference": "vs Reference",
+    "reference": "Reference",
+    "disclaimer": "Calculations are based on real cost of living indices. Tax calculations are estimates and may vary depending on individual circumstances.",
+    "summary": {
+      "title": "Results",
+      "compare_explanation_title": "What does the comparison show?",
+      "compare_explanation_intro": "If you work with the selected salary of {salary} in {city}, you can see here how far this salary goes in the other cities.",
+      "compare_explanation_detail": "Higher purchasing power means: After deducting taxes and cost of living, you have more money left to live on. This allows you to afford more.",
+      "reverse_explanation_title": "What do the required salaries show?",
+      "reverse_explanation_intro": "You currently earn {salary} in {city}. The calculation shows what gross salary you would need in the other cities to maintain the same standard of living.",
+      "reverse_explanation_detail": "With the displayed salary, you could live just as well in that city as you currently do in your reference city. This helps you realistically assess salary offers.",
+      "lowest_cost_detail": "🏆 {city} is the most affordable (Index: {index}). Here you only need {salary} ({percent}).",
+      "highest_cost_detail": "💰 {city} is the most expensive (Index: {index}). Here you need {salary} ({percent}).",
+      "best_power_detail": "⭐ In {city} you have the best purchasing power ({percent} higher than average).",
+      "lowest_salary_detail": "💰 {city}: Lowest required salary of {salary}",
+      "highest_salary_detail": "📈 {city}: Highest required salary of {salary}",
+      "cities_compared": "Cities compared",
+      "reference_city": "Your reference city",
+      "total_cities": "cities compared",
+      "base_city": "Reference",
+      "cheapest": "Cheapest City",
+      "most_expensive": "Most Expensive City",
+      "best_purchasing_power": "Best Purchasing Power",
+      "lowest_salary_required": "Lowest required salary",
+      "highest_salary_required": "Highest required salary",
+      "best_value_city": "Your money goes furthest here"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    default-libmysqlclient-dev \
+    pkg-config \
+    curl \
+    gosu \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN groupadd -r django && useradd -r -g django django
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt gunicorn
+
+# Copy project
+COPY . .
+
+# Make entrypoints executable
+RUN chmod +x /app/entrypoint-prod.sh /app/entrypoint-dev.sh
+
+# Create media directory and set permissions
+RUN mkdir -p /app/media /app/staticfiles /app/logs && \
+    chown -R django:django /app
+
+# Collect static files
+RUN python manage.py collectstatic --noinput || true
+
+# Backup media as seed for volume mounts
+RUN cp -r /app/media /app/media_seed
+
+# Run as root - entrypoint handles permissions then drops to django via gosu
+USER root
+
+EXPOSE 8002
+
+# Production: Entrypoint mit Migrate + Load + Gunicorn
+ENTRYPOINT ["/bin/bash", "/app/entrypoint-prod.sh"]

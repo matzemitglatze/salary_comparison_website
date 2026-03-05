@@ -1,0 +1,17 @@
+# Development Frontend Container
+# Startet Vite Dev Server mit Hot Module Replacement
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies first (für besseres Caching)
+COPY package*.json ./
+RUN npm install
+
+# Source wird als Volume gemountet
+COPY . .
+
+EXPOSE 3002
+
+# Vite Dev Server auf allen Interfaces
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

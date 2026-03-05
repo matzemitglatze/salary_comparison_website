@@ -1,0 +1,89 @@
+# ============================================
+# Salary Comparison Website - Docker Compose Production
+# ============================================
+# Eigenständiges Deployment (Microservices-Architektur):
+# - Host-Apache (Port 443): SSL-Termination
+#   → Frontend-Requests: Apache-Container (apache-port)
+#   → Backend-Requests: Backend-Container (backend-port) DIREKT
+# - Apache-Container (Port apache-port): Nur Frontend (Vue.js)
+# - Backend-Container (backend-port): Django/Gunicorn (direkt vom Host-Apache)
+#
+# Request-Routing (Host-Apache auf salary.lippspace.de):
+#   /api/*    -> localhost:backend-port (Backend direkt)
+#   /static/* -> localhost:backend-port (Backend direkt)
+#   /media/*  -> localhost:backend-port (Backend direkt)
+#   /*        -> localhost:apache-port (Apache-Container Frontend)
+#
+# Hinweis: Diese Website wird per iframe in home_website eingebettet
+#
+# Deployment: ./scripts/prod.sh auf dem Production-Server ausführen
+# ============================================
+
+services:
+  # ============================================
+  # Apache Container - Nur Frontend
+  # Host-Netzwerk für Port apache-port (statische Vue.js Dateien)
+  # ============================================
+  apache:
+    image: ghcr.io/matzemitglatze/salary_comparison_website/apache:latest
+    container_name: salary_apache
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:apache-port/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ============================================
+  # Django Backend (Gunicorn) - Direkt vom Host-Apache angesprochen
+  # Port backend-port (extern) für direkten Host-Apache Zugriff
+  # ============================================
+  backend:
+    image: ghcr.io/matzemitglatze/salary_comparison_website/backend:latest
+    container_name: salary_backend
+    network_mode: host
+    volumes:
+      - /var/docker-data/salary_comparison_website/media:/app/media
+    environment:
+      - DEBUG=False
+      # Datenbank
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT:-3306}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      # Django
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-salary.lippspace.de,localhost}
+      # Frontend/CORS - erlaubt Einbettung von home_website
+      - FRONTEND_URL=${FRONTEND_URL:-https://salary.lippspace.de}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-https://salary.lippspace.de,https://www.lippspace.de}
+      # Security
+      - SECURE_SSL_REDIRECT=False
+      - SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
+      - USE_X_FORWARDED_HOST=True
+      - USE_X_FORWARDED_PORT=True
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-True}
+      - CSRF_COOKIE_SECURE=${CSRF_COOKIE_SECURE:-True}
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          memory: 256M
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:backend-port/api/cities/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Entrypoint im Dockerfile.prod: migrate + load_initial_data + gunicorn
+
+# ============================================
+# Volumes: Bind Mounts unter /var/docker-data/ für BackupPC-Integration

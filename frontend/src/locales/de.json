@@ -1,0 +1,152 @@
+{
+  "app": {
+    "title": "Gehälter weltweit vergleichen",
+    "subtitle": "Vergleichen Sie Lebenshaltungskosten und Kaufkraft zwischen verschiedenen Städten",
+    "loading": "Lade...",
+    "error": "Fehler",
+    "retry": "Erneut versuchen",
+    "close": "Schließen",
+    "note": "Hinweis"
+  },
+  "custom_city": {
+    "title": "Stadt nicht gefunden? Eigene Daten eingeben",
+    "description": "Geben Sie die Daten für eine Stadt ein, die nicht in der Liste vorhanden ist. Die Indizes können Sie auf numbeo.com nachschlagen.",
+    "name": "Stadtname",
+    "name_placeholder": "z.B. Brüssel",
+    "country": "Land",
+    "country_placeholder": "z.B. Belgien",
+    "cost_of_living_index": "Lebenshaltungskosten-Index",
+    "rent_index": "Miet-Index",
+    "tax_rate": "Durchschnittlicher Steuersatz",
+    "index_hint": "NYC = 100",
+    "tax_hint": "in %",
+    "numbeo_hint": "Tipp: Die Index-Werte finden Sie auf",
+    "reset": "Zurücksetzen",
+    "add_as_base": "Als Referenzstadt hinzufügen",
+    "add_as_target": "Als Zielstadt hinzufügen"
+  },
+  "navigation": {
+    "language": "Sprache",
+    "theme": "Design",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "cities": {
+    "selector": {
+      "label": "Städte auswählen (2-4 Städte)",
+      "placeholder": "Stadt suchen...",
+      "noResults": "Keine Städte gefunden",
+      "maxSelections": "Maximal {max} Städte erlaubt",
+      "maxSelectionsReverse": "Maximal 3 Zielstädte erlaubt",
+      "minSelections": "Bitte wählen Sie mindestens 2 Städte aus",
+      "loadError": "Fehler beim Laden der Städte"
+    },
+    "selected": {
+      "title": "Ausgewählte Städte",
+      "remove": "Stadt entfernen"
+    }
+  },
+  "salary": {
+    "annual": "Jahresgehalt (€, optional)",
+    "placeholder": "50000",
+    "gross": "Bruttogehalt",
+    "net": "Nettogehalt",
+    "adjusted": "Angepasstes Gehalt",
+    "purchasing_power": "Kaufkraft"
+  },
+  "compare": {
+    "title": "Gehälter und Städte weltweit vergleichen",
+    "howItWorks": "So funktioniert's",
+    "referenceCity": "Referenzstadt",
+    "referenceCitySelect": "Referenzstadt auswählen...",
+    "additionalCities": "Weitere Städte zum Vergleich",
+    "additionalCitiesSelect": "Städte zum Vergleich auswählen...",
+    "selectedTargetCities": "🎯 Ausgewählte Zielstädte:",
+    "selectedCities": "📍 Ausgewählte Städte:",
+    "salaryHelpText": "Bruttogehalt pro Jahr (vor Steuern)"
+  },
+  "comparison": {
+    "title": "Städtevergleich",
+    "calculate": "Städte vergleichen",
+    "calculating": "Berechne...",
+    "newSearch": "Neue Suche",
+    "summary": "Zusammenfassung",
+    "noResults": "Keine Ergebnisse gefunden",
+    "error": "Fehler beim Vergleichen der Städte"
+  },
+  "calculation_mode": {
+    "title": "Was möchten Sie berechnen?",
+    "compare": "Kaufkraft vergleichen",
+    "reverse": "Benötigtes Gehalt ermitteln",
+    "compare_description": " Zeigt, wie weit Ihr Gehalt in verschiedenen Städten reicht. Beispiel: Mit 60.000€ in München können Sie sich in Berlin deutlich mehr leisten, da die Lebenshaltungskosten niedriger sind.",
+    "reverse_description": " Berechnet, welches Gehalt Sie in anderen Städten benötigen würden, um dieselbe Kaufkraft zu haben. Beispiel: Verdienen Sie 50.000€ in Dresden, bräuchten Sie etwa 65.000€ in München für den gleichen Lebensstandard.",    "compare_short": "Vergleichen Sie Ihre Kaufkraft zwischen verschiedenen Städten",
+    "reverse_short": "Ermitteln Sie das benötigte Gehalt für gleichbleibenden Lebensstandard",    "base_city_label": "Ihre aktuelle Stadt (Referenz)",
+    "base_city_placeholder": "Wählen Sie Ihre aktuelle Stadt...",
+    "target_cities_label": "Städte, in die Sie ziehen möchten",
+    "target_cities_placeholder": "Wählen Sie Zielstädte zum Vergleich aus...",
+    "current_salary_label": "Ihr aktuelles Jahresbrutto-Gehalt (€)",
+    "required_salary": "Benötigtes Bruttogehalt",
+    "salary_explanation": "Basierend auf Ihrer aktuellen Kaufkraft"
+  },
+  "chart": {
+    "comparison_title": "Städtevergleich - Visualisierung",
+    "comparison_title_reverse": "Benötigtes Gehalt pro Stadt",
+    "types": {
+      "bar": "Balkendiagramm",
+      "radar": "Netzdiagramm"
+    },
+    "categories": {
+      "cost_of_living": "Lebenshaltungskosten",
+      "rent": "Miete",
+      "combined": "Kombinierter Index",
+      "purchasing_power": "Kaufkraft (in Tausend €)",
+      "required_salary": "Benötigtes Gehalt (in Tausend €)"
+    },
+    "labels": {
+      "cost_of_living": "Lebenshaltungskosten",
+      "rent": "Miete",
+      "combined": "Kombiniert",
+      "purchasing_power": "Kaufkraft (%)",
+      "required_salary": "Benötigtes Gehalt"
+    },
+    "axis": {
+      "index_values": "Index-Werte",
+      "purchasing_power": "Kaufkraft (in Tausend €)",
+      "required_salary": "Benötigtes Gehalt (in Tausend €)"
+    }
+  },
+  "results": {
+    "city": "Stadt",
+    "country": "Land",
+    "cost_index": "Lebenshaltungskosten",
+    "rent_index": "Mieten",
+    "combined_index": "Kombinierter Index",
+    "difference": "vs Referenz",
+    "reference": "Referenz",
+    "disclaimer": "Die Berechnung basiert auf realen Lebenshaltungskosten-Indizes. Steuerberechnungen sind Schätzungen und können je nach individueller Situation variieren.",
+    "summary": {
+      "title": "Ergebnis",
+      "compare_explanation_title": "Was zeigt der Vergleich?",
+      "compare_explanation_intro": "Wenn Sie mit dem gewählten Gehalt von {salary} in {city} arbeiten, sehen Sie hier wie weit dieses Gehalt in den anderen Städten reicht.",
+      "compare_explanation_detail": "Eine höhere Kaufkraft bedeutet: Nach Abzug von Steuern und Lebenshaltungskosten bleibt Ihnen mehr Geld zum Leben übrig. So können Sie sich mehr leisten.",
+      "reverse_explanation_title": "Was zeigen die benötigten Gehälter?",
+      "reverse_explanation_intro": "Sie verdienen aktuell {salary} in {city}. Die Berechnung zeigt, welches Bruttogehalt Sie in den anderen Städten benötigen würden, um denselben Lebensstandard zu haben.",
+      "reverse_explanation_detail": "Mit dem angezeigten Gehalt könnten Sie in der jeweiligen Stadt genauso gut leben wie aktuell in Ihrer Referenzstadt. Das hilft Ihnen, Gehaltsangebote realistisch einzuschätzen.",
+      "lowest_cost_detail": "🏆 {city} ist am günstigsten (Index: {index}). Hier benötigen Sie nur {salary} ({percent}).",
+      "highest_cost_detail": "💰 {city} ist am teuersten (Index: {index}). Hier benötigen Sie {salary} ({percent}).",
+      "best_power_detail": "⭐ In {city} haben Sie die beste Kaufkraft ({percent} höher als der Durchschnitt).",
+      "lowest_salary_detail": "💰 {city}: Niedrigstes benötigtes Gehalt von {salary}",
+      "highest_salary_detail": "📈 {city}: Höchstes benötigtes Gehalt von {salary}",
+      "cities_compared": "Städte verglichen",
+      "reference_city": "Ihre Referenzstadt",
+      "total_cities": "Städte verglichen",
+      "base_city": "Referenz",
+      "cheapest": "Günstigste Stadt",
+      "most_expensive": "Teuerste Stadt",
+      "best_purchasing_power": "Beste Kaufkraft",
+      "lowest_salary_required": "Niedrigstes benötigtes Gehalt",
+      "highest_salary_required": "Höchstes benötigtes Gehalt",
+      "best_value_city": "Hier reicht Ihr Geld am weitesten"
+    }
+  }
+}
