@@ -42,7 +42,7 @@ docker buildx build --platform linux/amd64 \
 if [ -f ".env.prod" ]; then
     VITE_API_URL=$(grep '^VITE_API_URL=' .env.prod | cut -d'=' -f2-)
 fi
-VITE_API_URL=${VITE_API_URL:-https://www.lippspace.de/salary/api}
+VITE_API_URL=${VITE_API_URL:-https://www.somethingwithai.net/salary/api}
 echo "📌 VITE_API_URL=${VITE_API_URL}"
 
 # Apache (Frontend) Image

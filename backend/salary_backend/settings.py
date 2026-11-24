@@ -14,7 +14,7 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-dev-key-change-in-pro
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='www.lippspace.de,salary.lippspace.de,localhost,127.0.0.1', cast=Csv())
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='www.somethingwithai.net,salary.somethingwithai.net,localhost,127.0.0.1', cast=Csv())
 
 # Application definition
 INSTALLED_APPS = [
@@ -119,7 +119,7 @@ REST_FRAMEWORK = {
 # CORS settings
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:5173,http://localhost:5174,http://localhost:8004,http://localhost:3002,https://salary.lippspace.de,https://www.lippspace.de',
+    default='http://localhost:5173,http://localhost:5174,http://localhost:8004,http://localhost:3002,https://salary.somethingwithai.net,https://www.somethingwithai.net',
     cast=Csv()
 )
 CORS_ALLOW_CREDENTIALS = True
@@ -127,12 +127,12 @@ CORS_ALLOW_CREDENTIALS = True
 # CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = config(
     'CSRF_TRUSTED_ORIGINS',
-    default='https://salary.lippspace.de,https://www.lippspace.de',
+    default='https://salary.somethingwithai.net,https://www.somethingwithai.net',
     cast=Csv()
 )
 
-# X-Frame-Options - erlaube Einbettung in lippspace.de
-X_FRAME_OPTIONS = 'ALLOW-FROM https://www.lippspace.de'
+# X-Frame-Options - erlaube Einbettung in somethingwithai.net
+X_FRAME_OPTIONS = 'ALLOW-FROM https://www.somethingwithai.net'
 
 # Security settings for production
 if not DEBUG:

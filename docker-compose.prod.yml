@@ -8,7 +8,7 @@
 # - Apache-Container (Port apache-port): Nur Frontend (Vue.js)
 # - Backend-Container (backend-port): Django/Gunicorn (direkt vom Host-Apache)
 #
-# Request-Routing (Host-Apache auf salary.lippspace.de):
+# Request-Routing (Host-Apache auf salary.somethingwithai.net):
 #   /api/*    -> localhost:backend-port (Backend direkt)
 #   /static/* -> localhost:backend-port (Backend direkt)
 #   /media/*  -> localhost:backend-port (Backend direkt)
@@ -58,10 +58,10 @@ services:
       - DB_PASSWORD=${DB_PASSWORD}
       # Django
       - SECRET_KEY=${SECRET_KEY}
-      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-salary.lippspace.de,localhost}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-salary.somethingwithai.net,localhost}
       # Frontend/CORS - erlaubt Einbettung von home_website
-      - FRONTEND_URL=${FRONTEND_URL:-https://salary.lippspace.de}
-      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-https://salary.lippspace.de,https://www.lippspace.de}
+      - FRONTEND_URL=${FRONTEND_URL:-https://salary.somethingwithai.net}
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-https://salary.somethingwithai.net,https://www.somethingwithai.net}
       # Security
       - SECURE_SSL_REDIRECT=False
       - SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
