@@ -49,7 +49,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3002,
-    allowedHosts: ['localhost', 'salary.lippspace.local'],
+    allowedHosts: ['localhost', 'salary.somethingwithai.local'],
     hmr: {
       host: 'localhost',
       port: 3002,
