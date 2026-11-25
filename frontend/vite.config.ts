@@ -24,8 +24,13 @@ function loadApiUrl() {
 const apiUrl = loadApiUrl()
 const apiTarget = apiUrl.replace('/api', '')
 
-export default defineConfig({
-  base: process.env.VITE_BASE_URL || '/salary',
+const base = process.env.VITE_BASE_URL || '/salary'
+// Im Dev-Server ruft der Browser die API same-origin unter <base>/api auf (Gateway bzw. Vite-Proxy).
+// Eine absolute URL (localhost:8002) wäre von localhost:8080 aus cross-origin und würde per CORS blockiert.
+const devApiPath = base.replace(/\/$/, '') + '/api'
+
+export default defineConfig(({ command }) => ({
+  base,
   plugins: [
     vue({
       template: {
@@ -44,18 +49,24 @@ export default defineConfig({
   define: {
     // Enable Vue DevTools in development
     __VUE_PROD_DEVTOOLS__: true,
-    'import.meta.env.VITE_API_URL': JSON.stringify(apiUrl)
+    'import.meta.env.VITE_API_URL': JSON.stringify(command === 'serve' ? devApiPath : apiUrl)
   },
   server: {
     host: '0.0.0.0',
     port: 3002,
-    allowedHosts: ['localhost', 'salary.somethingwithai.local'],
+    allowedHosts: ['localhost'],
     hmr: {
       host: 'localhost',
       port: 3002,
       clientPort: 3002
     },
     proxy: {
+      [devApiPath]: {
+        target: apiTarget,
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path: string) => path.replace(new RegExp('^' + devApiPath), '/api')
+      },
       '/api': {
         target: apiTarget,
         changeOrigin: true,
@@ -63,4 +74,4 @@ export default defineConfig({
       }
     }
   }
-})
+}))
