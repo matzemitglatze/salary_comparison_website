@@ -3,16 +3,16 @@
 # ============================================
 # Eigenständiges Deployment (Microservices-Architektur):
 # - Host-Apache (Port 443): SSL-Termination
-#   → Frontend-Requests: Apache-Container (apache-port)
-#   → Backend-Requests: Backend-Container (backend-port) DIREKT
-# - Apache-Container (Port apache-port): Nur Frontend (Vue.js)
-# - Backend-Container (backend-port): Django/Gunicorn (direkt vom Host-Apache)
+#   → Frontend-Requests: Apache-Container (8012)
+#   → Backend-Requests: Backend-Container (8002) DIREKT
+# - Apache-Container (Port 8012): Nur Frontend (Vue.js)
+# - Backend-Container (8002): Django/Gunicorn (direkt vom Host-Apache)
 #
 # Request-Routing (Host-Apache auf salary.somethingwithai.net):
-#   /api/*    -> localhost:backend-port (Backend direkt)
-#   /static/* -> localhost:backend-port (Backend direkt)
-#   /media/*  -> localhost:backend-port (Backend direkt)
-#   /*        -> localhost:apache-port (Apache-Container Frontend)
+#   /api/*    -> localhost:8002 (Backend direkt)
+#   /static/* -> localhost:8002 (Backend direkt)
+#   /media/*  -> localhost:8002 (Backend direkt)
+#   /*        -> localhost:8012 (Apache-Container Frontend)
 #
 # Hinweis: Diese Website wird per iframe in home_website eingebettet
 #
@@ -22,7 +22,7 @@
 services:
   # ============================================
   # Apache Container - Nur Frontend
-  # Host-Netzwerk für Port apache-port (statische Vue.js Dateien)
+  # Host-Netzwerk für Port 8012 (statische Vue.js Dateien)
   # ============================================
   apache:
     image: ghcr.io/matzemitglatze/salary_comparison_website/apache:latest
@@ -40,7 +40,7 @@ services:
 
   # ============================================
   # Django Backend (Gunicorn) - Direkt vom Host-Apache angesprochen
-  # Port backend-port (extern) für direkten Host-Apache Zugriff
+  # Port 8002 (extern) für direkten Host-Apache Zugriff
   # ============================================
   backend:
     image: ghcr.io/matzemitglatze/salary_comparison_website/backend:latest
@@ -78,7 +78,7 @@ services:
           memory: 256M
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:backend-port/api/cities/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8002/api/cities/"]
       interval: 30s
       timeout: 10s
       retries: 3
